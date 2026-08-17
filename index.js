@@ -1,10 +1,12 @@
+import 'dotenv/config';
 import express from "express";
 import path from 'path';
 import { MongoClient, ObjectId } from "mongodb";
 const publicPath = path.resolve('public')
 const dbName = 'node-project';
 const collectionName = 'todo';
-const url = 'mongodb://localhost:27017/';
+// const url = 'mongodb://localhost:27017/';
+const url = process.env.MONGODB_URL;
 const client = new MongoClient(url);
 const connection = async () => {
     const db = await client.connect();
@@ -24,7 +26,7 @@ app.get('/', async (req, resp) => {
 app.post('/add', async (req, resp) => {
     const db = await connection();
     const collection = db.collection(collectionName);
-    const result = collection.insertOne(req.body);
+    const result = await collection.insertOne(req.body);
     if (result) {
         resp.redirect('/')
     } else {
@@ -76,7 +78,7 @@ app.post('/multi-delete', async (req, resp) => {
     } else {
         resp.send('something went wrong');
     }
-    resp.send('ok');
+    // resp.send('ok');
 })
 app.get('/add', (req, resp) => {
     resp.render('add')
@@ -87,4 +89,8 @@ app.get('/update', (req, resp) => {
 app.post('/update', (req, resp) => {
     resp.redirect('/')
 })
-app.listen('2200')
+const PORT = process.env.PORT || 2200;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
