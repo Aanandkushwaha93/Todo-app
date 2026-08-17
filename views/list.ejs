@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <%- include('navbar') %>
+
+        <div class="list-container">
+            <div class="list-header">
+                <h1 class="list-title">📋 My Tasks</h1>
+                <p class="list-subtitle">You have <span class="task-count">
+                        <%= result.length %>
+                    </span> task(s)</p>
+            </div>
+           <form action="/multi-delete" method="post">
+             <div class="mb-3">
+                <button class="btn-action btn-delete">🗑️ Delete Selected Task</button>
+
+            </div>
+            <% if (result.length===0) { %>
+                <div class="empty-state">
+                    <p class="empty-message">🎉 No tasks yet! Create one to get started.</p>
+                    <a href="/add" class="btn-create-task">Create Your First Task</a>
+                </div>
+                <% } else { %>
+                    <ul class="tasks-list">
+                        <% for(let task=0; task<result.length; task++) { %>
+                            <li class="task-card">
+                                <div class="task-content">
+                                    <h3 class="task-title">
+                                        <%= result[task].title %>
+                                         <input type="checkbox" value="<%= result[task]._id %>" name="selectedTask" id="selectTask">
+                                    </h3>
+                                    <p class="task-description">
+                                        <%= result[task].description %>
+                                    </p>
+                                </div>
+                                <div class="task-actions">
+                                    <a href="/update/<%= result[task]._id %>" class="btn-action btn-edit">✏️ Edit</a>
+                                    <a href="/delete/<%= result[task]._id %>" class="btn-action btn-delete"
+                                        onclick="return confirm('Are you sure?')">🗑️ Delete</a>
+                                </div>
+                            </li>
+                            <% } %>
+                    </ul>
+                    <% } %>
+           </form>
+        </div>
+</body>
+
+</html>
